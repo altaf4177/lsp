@@ -1,5 +1,5 @@
 # Linux Systems programming
-Source code plus utils : TECH VEDA 2022).
+Source code plus utils : TECH VEDA 2022(c).
 
 -----------------------------------------------------------
 A NOTE to participants of the training course(s) follows:
