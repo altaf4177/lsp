@@ -1,0 +1,109 @@
+Mutual Exlcusion locks
+======================
+
+	Ready to use locking interfaces contain
+        	- lock structure: composed of cpu specific atomic counter(0/1)
+
+        	- operations implementing exclusion protocol
+                	-lock(): dec lock counter atomically
+                	-unlock(): inc lock counter atomically
+
+
+Exclusion protocols
+==================
+
+ 1. waitlocks: implemented with wait protocol
+    (push caller into wait when lock attempt fails)
+
+
+sample psuedo-code
+==================
+
+struct wait_lock 
+{
+	int lock_counter;
+	struct wait_list *head;
+};
+
+int wait_lock()
+{
+	1. dec lock counter
+	if( fail)
+		2. push caller into wait_list
+	3. return SUCCESS
+}
+
+int wait_unlock()
+{
+	1. inc lock counter
+	2. wakeup waiters
+	3. return 0;
+}
+
+
+2. poll locks: implemented around poll protocol
+   (put caller into retry until lock is acquired)
+
+
+sample psuedo-code
+=================
+
+struct poll_lock
+{
+	int counter;
+};
+
+int poll_lock()
+{
+     do
+	{
+		1. dec lock counter
+		2. if(lock == 0) 
+			return success
+	} while(lock == -1) //increment & try again
+}
+
+
+int poll_unlock()
+{
+	1. inc lock counter
+	2. return success
+}
+
+
+
+
+App Usage
+=========
+
+struct wait_lock mylck;
+
+wait_lock(&mylck);
+/* mutual exclusion code */
+wait_unlock(&mylck);
+
+
+struct poll_lock poll;
+
+poll_lock(&poll);
+/* exclusion work */
+poll_unlock(&poll);
+
+
+
+4. Implementations 
+	-mutex (wait locks)
+	-spinlocks(poll locks)
+
+5. preferences
+   -----------
+	- Apply poll based synchronization when
+		-lock is held for fixed/deterministic duration
+			- lock protecting atomic data units
+			- fully atomic(non-blocking)critical code
+			
+	- Apply wait based synchronization when
+		- lock is held for variable time
+			- lock protecting large data units with 
+                          variable access time
+			- critical code contains possible blocking calls

@@ -1,0 +1,24 @@
+read -->|sys_read ---> fs_read
+
+fs_read()
+{
+  step 1: identify data region of file on disk(inode)
+  step 2: lookup  iocache for requested data
+	if(found)
+		jmp step 5
+  step 3: Allocate buffer(new iocache block)
+  step 4: instruct storage driver to transfer file data to 
+	  buffer
+  step 5: transfer data to caller application buffer(uspace)
+}	
+
+write -->|sys_write -->fs_write
+
+fs_write()
+{
+   step 1: Identify region on disk to be updated(inode)
+   step 2: locate if that region is already cached(iocache)
+   step 3: If cached, update that buffer with fresh data, else
+           set up cache buffer, and populate it with data.
+   step 4: schedule disk sync
+}

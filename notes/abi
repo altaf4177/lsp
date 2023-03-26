@@ -1,0 +1,21 @@
+ABIs (Application binary interface) define
+
+  - the sizes, layout, and alignment of data types
+
+  - function calling convention, which controls how functions, arguments are 
+    passed and return values retrieved; for example, whether all parameters are    passed on the stack or some are passed in registers.
+
+  - which general purpose registers are used for which function parameters, 
+    and order of pushing function parameters.
+
+  - how an application should make system calls to the operating system 
+    if the ABI specifies direct system calls rather than procedure calls to 
+    system call stubs, the system call numbers
+
+  - the binary format of object files, program libraries and so on.
+
+
+Linux standard ABI 
+	- sysV + ELF(32|64) format
+
+
