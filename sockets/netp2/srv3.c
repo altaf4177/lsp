@@ -87,13 +87,14 @@ int main(int argc, char *argv[]) {
 
     for (x = 0; x < nchildren; x++) {
         if ((pid = fork()) == 0) {  // Child process
-            close(listensock); // Close listening socket in the child
+           // close(listensock); // Close listening socket in the child
             while (1) {
                 newsock = accept(listensock, NULL, NULL);
                 if (newsock < 0) {
                     perror("accept failed");
                     continue;
                 }
+		close(listensock);
                 printf("Client connected to child process %d.\n", getpid());
 
                 while ((nread = read(newsock, buffer, sizeof(buffer) - 1)) > 0) {

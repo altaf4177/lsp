@@ -10,7 +10,7 @@ __thread int counter = 0;
 void* thread_function(void* arg) {
     for (int i = 0; i < 5; i++) {
         counter++;
-        printf("Thread %ld, Counter Value: %d\n", (long)pthread_self(), counter);
+        printf("Thread %ld, Counter Value: %d %p\n", (long)pthread_self(), counter, &counter);
         sleep(1); // Simulate work
     }
     return NULL;

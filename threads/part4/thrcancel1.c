@@ -13,11 +13,11 @@ static void *thread_func1(void *ignored_argument)
     pthread_mutex_lock(&mutex);
     printf("Thread 1 acquired mutex\n");
 
-    while (l < 10000) {
+    while (l < 1000000000) {
         s++;
         l++;
     }
-    getchar();  // Waiting for user input, can be a cancellation point
+//    getchar();  // Waiting for user input, can be a cancellation point
 
     pthread_mutex_unlock(&mutex);
     printf("Thread 1 releases mutex\n");
@@ -60,7 +60,7 @@ int main(void)
         exit(EXIT_FAILURE);
     }
 
-    sleep(2);  // Give thread a chance to get started
+    sleep(1);  // Give thread a chance to get started
 
     printf("main(): sending cancellation request\n");
     s = pthread_cancel(thr1);

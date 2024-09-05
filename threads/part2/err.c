@@ -60,17 +60,10 @@ int main ()
 {
 	pthread_t tcb1,tcb2;
 
-	/* mutex Attribute object */
-	pthread_mutexattr_t attr;
 	int rv;
 
-	pthread_mutexattr_init(&attr);
-
-	/* set mutex type to ERRORCHECK */
-	pthread_mutexattr_settype(&attr,PTHREAD_MUTEX_ERRORCHECK);
-
 	/* assign mutex attributes */
-	pthread_mutex_init(&mutex,&attr);
+	pthread_mutex_init(&mutex,NULL);
 	
 	rv = pthread_create(&tcb1, NULL, writer, NULL);
 	if(rv)

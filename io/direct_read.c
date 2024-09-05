@@ -63,7 +63,7 @@ int main()
 	}
 
     /* initiate read() on the buffer for direct transfer */
-	numRead = read(fd, buf, size);
+	numRead = read(fd, buf, size * 8);
 	if (numRead == -1) {
 		perror("read");
 		exit(1);

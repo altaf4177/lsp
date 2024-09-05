@@ -67,5 +67,36 @@ int main()
 
 	getchar();
 	return 0;
+
 }
+
+
+/*
+
+1. create a file
+		 inode allocated
+2. write 32k data to file(standard io call)
+
+3. close file descriptor
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
