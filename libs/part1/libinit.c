@@ -1,43 +1,26 @@
 /*
- * Permission is hereby granted, free of charge, to any person obtaining a copy of
- * this software and associated documentation files (the "Software"), to deal in
- * the Software without restriction, including without limitation the rights to
- * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
- * the Software, and to permit persons to whom the Software is furnished to do so,
- * subject to the following conditions:
- *
- * ******************************************************************************
- * This program is part of the source code provided with
- * "Linux Systems Programming Essentials" Course offered by TECHVEDA(c) 2020 - 2022
- * Course page : https://www.techveda.org/linuxsysprg
- * Trainer:  Raghu Bharadwaj
- * ******************************************************************************
- *
- * The above copyright notice and this permission notice shall be included in all
- * copies or substantial portions of the Software.
- *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
- * FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
- * COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
- * IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
- * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ * Copyright (c) 2024 Techveda
+ * Author: Raghu Bharadwaj
+ * SPDX-License-Identifier: MIT
  */
-
 #include <stdio.h>
-#include <stdlib.h>
 
-void f1()
+void __attribute__((constructor)) init_routine(void);
+void __attribute__((destructor)) fini_routine(void);
+
+void test(void)
 {
-	printf("%s: f1() invoked %d\n",__func__, getpid());
+	printf("%s: test() invoked\n", __func__);
+	printf("%s: file %s\n", __func__, __FILE__);
 }
 
-void _init()
+void init_routine(void)
 {
-	printf("%s:in library init routine\n",__func__);
+	printf("%s: in library init routine\n", __func__);
 }
 
-void _fini()
+void fini_routine(void)
 {
-	printf("%s: in library fini routine\n",__func__);
+	printf("%s: in library fini routine\n", __func__);
 }
+
